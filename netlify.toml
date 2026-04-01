@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  # Bundle all functions with esbuild (supports TypeScript natively)
+  node_bundler = "esbuild"
+  # Include all needed packages
+  external_node_modules = ["@supabase/supabase-js"]
+
+# ECPay callbacks - direct to function (server-to-server POST from ECPay)
+[[redirects]]
+  from = "/api/ecpay-callback"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/ecpay-atm-callback"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+# All other /api/* calls go to the function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+
+# SPA fallback (must be last)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
