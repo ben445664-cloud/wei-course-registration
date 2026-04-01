@@ -1064,6 +1064,110 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══ 課程現場照片 ══ */}
+      <section className="py-20" style={{ background: "linear-gradient(180deg, #f8fafc 0%, #f0f4ff 100%)" }}>
+        <div className="container">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 text-sm font-bold"
+              style={{ background: "rgba(30,58,138,0.08)", border: "1px solid rgba(30,58,138,0.2)", color: "#1e3a8a" }}>
+              📸 真實課程現場
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black mb-3" style={{ color: "#0f172a" }}>
+              不是線上看片，是真正面對面的學習
+            </h2>
+            <p className="text-gray-500 text-lg">每一場都是小班制，韋大老師親自帶，現場即時解惑</p>
+          </motion.div>
+
+          {/* 主照片大圖 + 兩張小圖 */}
+          <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+            {/* 左側：大圖 */}
+            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.6 }}
+              className="relative group cursor-zoom-in rounded-2xl overflow-hidden shadow-lg"
+              style={{ minHeight: "320px" }}
+              onClick={() => setLightboxImage({ src: "/classroom/classroom-1.jpg", alt: "韋大期貨課程現場 — 學員專注學習中" })}>
+              <img
+                src="/classroom/classroom-1.jpg"
+                alt="韋大期貨課程現場"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                style={{ minHeight: "320px" }}
+              />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                style={{ background: "rgba(0,0,0,0.3)" }}>
+                <span className="text-white font-bold text-sm bg-black/50 px-4 py-2 rounded-full">🔍 點擊放大</span>
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-4"
+                style={{ background: "linear-gradient(transparent, rgba(0,0,0,0.7))" }}>
+                <p className="text-white font-bold text-sm">📍 滿場學員專注聆聽，座無虛席</p>
+              </div>
+            </motion.div>
+
+            {/* 右側：上下兩張 */}
+            <div className="flex flex-col gap-4">
+              <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}
+                className="relative group cursor-zoom-in rounded-2xl overflow-hidden shadow-lg flex-1"
+                style={{ minHeight: "150px" }}
+                onClick={() => setLightboxImage({ src: "/classroom/classroom-2.jpg", alt: "韋大老師現場教學 — 分析真實盤面" })}>
+                <img
+                  src="/classroom/classroom-2.jpg"
+                  alt="韋大老師現場教學"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style={{ minHeight: "150px" }}
+                />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  style={{ background: "rgba(0,0,0,0.3)" }}>
+                  <span className="text-white font-bold text-sm bg-black/50 px-4 py-2 rounded-full">🔍 點擊放大</span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-3"
+                  style={{ background: "linear-gradient(transparent, rgba(0,0,0,0.7))" }}>
+                  <p className="text-white font-bold text-sm">📊 真實盤面即時分析演示</p>
+                </div>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
+                className="relative group cursor-zoom-in rounded-2xl overflow-hidden shadow-lg flex-1"
+                style={{ minHeight: "150px" }}
+                onClick={() => setLightboxImage({ src: "/classroom/classroom-3.jpg", alt: "韋大老師解說交易公式 — 用數學邏輯交易" })}>
+                <img
+                  src="/classroom/classroom-3.jpg"
+                  alt="韋大老師解說交易公式"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style={{ minHeight: "150px" }}
+                />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  style={{ background: "rgba(0,0,0,0.3)" }}>
+                  <span className="text-white font-bold text-sm bg-black/50 px-4 py-2 rounded-full">🔍 點擊放大</span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-3"
+                  style={{ background: "linear-gradient(transparent, rgba(0,0,0,0.7))" }}>
+                  <p className="text-white font-bold text-sm">✍️ 親授交易公式，板書清晰易懂</p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* 數字亮點 */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ delay: 0.3 }}
+            className="mt-10 grid grid-cols-3 gap-4 max-w-2xl mx-auto">
+            {[
+              { num: "200+", label: "累計學員人數" },
+              { num: "小班制", label: "每場限額，保證品質" },
+              { num: "100%", label: "親自授課，不外包" },
+            ].map((item, i) => (
+              <div key={i} className="text-center p-4 rounded-2xl"
+                style={{ background: "white", border: "1.5px solid rgba(30,58,138,0.1)", boxShadow: "0 2px 12px rgba(30,58,138,0.06)" }}>
+                <p className="text-2xl font-black mb-1" style={{ color: "#1e3a8a" }}>{item.num}</p>
+                <p className="text-xs text-gray-500 font-semibold">{item.label}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* ══ 學員見證 ══ */}
       <section id="testimonials" className="py-20 bg-white">
         <div className="container">
