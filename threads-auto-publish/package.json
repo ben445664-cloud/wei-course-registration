@@ -1,0 +1,19 @@
+{
+  "name": "threads-auto-publish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "韋大 Threads 自動發文系統 — Cloudflare Workers (Cron) + D1 + Threads Graph API",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute threads-posts --local --file=./schema.sql",
+    "db:init": "wrangler d1 execute threads-posts --remote --file=./schema.sql",
+    "import:local": "node scripts/import.mjs --local",
+    "import": "node scripts/import.mjs --remote",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

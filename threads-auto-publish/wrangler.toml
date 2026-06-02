@@ -1,0 +1,27 @@
+name = "threads-auto-publish"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# 兩個 Cron Trigger：
+#   每 15 分鐘 — 撈出到點且已核准的貼文並發布
+#   每週日 00:00 (UTC) — refresh Threads 長效 token（60 天到期前自動續）
+[triggers]
+crons = ["*/15 * * * *", "0 0 * * 0"]
+
+# D1 資料庫綁定
+# 先建立：wrangler d1 create threads-posts
+# 然後把回傳的 database_id 填到下面
+[[d1_databases]]
+binding = "DB"
+database_name = "threads-posts"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# 非機密設定可放這。機密一律用 `wrangler secret put`（見 README 第十節）。
+# THREADS_USER_ID 也可以放這（非機密），或用 secret，二選一。
+
+# === 機密（不要寫在這個檔，用 wrangler secret put 設定）===
+# THREADS_USER_ID        Threads 帳號 user id
+# THREADS_ACCESS_TOKEN   長效 token 初始值（之後由 D1 config 接手並被 refresh 覆寫）
+# THREADS_APP_SECRET     refresh 用
+# REVIEW_PASSWORD        審稿頁密碼

@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+# 不要把含真實數字 / 真實 token 的批次內容 commit 進來
+content/*.local.json
