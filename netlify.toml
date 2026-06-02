@@ -6,6 +6,15 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# De-list this site from search engines.
+# X-Robots-Tag is the authoritative signal Google/Bing honour, and it also
+# covers non-HTML responses. Combined with the <meta name="robots"> tag in
+# index.html, this removes the site from search results.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
+
 [functions]
   # Bundle all functions with esbuild (supports TypeScript natively)
   node_bundler = "esbuild"
